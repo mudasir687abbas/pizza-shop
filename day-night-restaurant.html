@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day & Night Fast Food – Pulao & Biryani</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="./styles.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Day &amp; Night Restruant 🔥</div>
+  <p>In Your Own Gambat City</p>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">🛒<br><span style="font-size:1rem;margin-top:10px;display:block">Your cart is empty</span></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total <span id="cartTotal">Rs 0</span></div>
+    <button class="checkout-btn" onclick="checkout()">📞 Place Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search menu items…" oninput="doSearch(this.value)">
+    <button class="search-close" onclick="closeSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-box">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <img id="lbImg" src="" alt="" class="lb-img">
+    <div class="lb-body">
+      <div class="lb-name" id="lbName"></div>
+      <div class="lb-price" id="lbPrice"></div>
+      <div class="lb-desc" id="lbDesc"></div>
+      <div class="lb-qty">
+        <button class="lb-qty-btn" onclick="lbQty(-1)">−</button>
+        <div class="lb-qty-num" id="lbQtyNum">1</div>
+        <button class="lb-qty-btn" onclick="lbQty(1)">+</button>
+      </div>
+      <button class="lb-add-btn" onclick="lbAddToCart()">Add to Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- BACK TO TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">D&amp;N Fast Food</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#menu">Menu</a>
+    <a href="#deals">Deals</a>
+    <a href="#pizza">Pizza</a>
+    <a href="#biryani">Biryani</a>
+    <a href="#contact">Order</a>
+  </div>
+  <div class="nav-right">
+    <button class="search-btn" onclick="openSearch()" title="Search">🔍</button>
+    <button class="cart-btn" id="cartBtn" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero-wrapper" id="home">
+  <div class="hero">
+   <div class="hero-content-wrapper">
+     <div class="hero-content">
+      <span class="hero-badge">📍 Main Afzal Chowk, By Pass Gambat</span>
+      <h1><span class="accent">Day</span> <span class="red">&amp;</span><span class="accent">&nbsp;Night</span><br> Fast Food</h1>
+      <p class="hero-sub">Pulao &nbsp;·&nbsp; Biryani &nbsp;·&nbsp; Pizza &nbsp;·&nbsp; Burgers &nbsp;·&nbsp; Broast</p>
+      <div class="hero-cta">
+       <a href="#menu" class="btn btn-primary">Explore Menu</a>
+       <a href="#deals" class="btn btn-outline">Today's Deals</a>
+       </div>
+     </div>
+   </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-lbl">Menu Items</span></div>
+      <div class="stat"><span class="stat-num">18</span><span class="stat-lbl">Deal Combos</span></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-lbl">Open Always</span></div>
+      <div class="stat"><span class="stat-num">🏍️</span><span class="stat-lbl">Home Delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SLIDER -->
+<div class="featured">
+  <div class="section-head">
+    <div class="section-title">🔥 Fan Favourites</div>
+    <p class="section-sub">Our most-ordered dishes right now</p>
+  </div>
+  <div class="slider-track" id="sliderTrack"></div>
+  <div class="slider-nav">
+    <button class="sl-btn" onclick="slide(-1)">←</button>
+    <button class="sl-btn" onclick="slide(1)">→</button>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-head">
+    <div class="section-title">Our Menu</div>
+    <p class="section-sub">Fresh, hot &amp; made to order every time</p>
+  </div>
+  <div class="menu-tabs" id="menuTabs">
+    <button class="tab-btn active" data-cat="sandwich">🥪 Sandwiches</button>
+    <button class="tab-btn" data-cat="broast">🍗 Broast</button>
+    <button class="tab-btn" data-cat="snacks">🍟 Snacks</button>
+    <button class="tab-btn" data-cat="hotshot">🌶️ Hot Shot</button>
+    <button class="tab-btn" data-cat="pasta">🍝 Pasta</button>
+    <button class="tab-btn" data-cat="burgers">🍔 Burgers</button>
+    <button class="tab-btn" data-cat="rolls">🌯 Rolls</button>
+  </div>
+  <div id="menuCats"></div>
+</section>
+
+<!-- DEALS -->
+<section id="deals">
+  <div class="section-head">
+    <div class="section-title" style="color:var(--yellow)">⚡ Fast Food Deals</div>
+    <p class="section-sub">Best value combos — feed the whole crew</p>
+  </div>
+  <div class="deals-grid" id="dealsGrid"></div>
+</section>
+
+<!-- PIZZA -->
+<section id="pizza">
+  <div class="section-head">
+    <div class="section-title">🍕 Pizza</div>
+    <p class="section-sub">S = Small &nbsp;·&nbsp; M = Medium &nbsp;·&nbsp; L = Large</p>
+  </div>
+  <div id="pizzaContainer"></div>
+</section>
+
+<!-- BIRYANI -->
+<section id="biryani">
+  <div class="section-head">
+    <div class="section-title">🍛 Biryani</div>
+    <p class="section-sub">Slow-cooked, spice-packed — served fresh every time</p>
+  </div>
+  <div class="biryani-grid" id="biryaniGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Order Now</h2>
+  <p style="opacity:.85;font-size:1rem;">Home Delivery Available • Open Day &amp; Night</p>
+  <div class="contact-details">
+    <div class="contact-item">
+      <div class="ci-label">📞 Call / WhatsApp</div>
+      <div class="ci-value"><a href="tel:03283459515">0328-3459515</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">📞 Alternate</div>
+      <div class="ci-value"><a href="tel:03057063102">0305-7063102</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">📍 Location</div>
+      <div class="ci-value">Main Afzal Chowk<br>By Pass Gambat</div>
+    </div>
+  </div>
+  <a href="https://wa.me/923195985567" target="_blank" class="whatsapp-btn">
+    💬 Order on WhatsApp
+  </a>
+</section>
+
+<footer>© 2024 Day &amp; Night Fast Food – Pulao &amp; Biryani &nbsp;·&nbsp; By SJ &nbsp;·&nbsp; All Rights Reserved</footer>
+
+<script type="text/javascript" src="./script.js"></script>
+</body>
+</html>
